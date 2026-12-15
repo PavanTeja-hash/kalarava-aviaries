@@ -9,8 +9,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=4">
-<script>try{var k=sessionStorage.getItem("eb-tr");if(k)document.documentElement.classList.add("tr-"+k)}catch(e){}</script>
+<link rel="stylesheet" href="css/site.css?v=5">
+<script>try{var k=sessionStorage.getItem("eb-tr");if(k)document.documentElement.classList.add("tr-"+k,"tr-busy")}catch(e){}</script>
 </head>
 <body class="page page--how">
 <div class="tr" id="tr" aria-hidden="true">
@@ -52,9 +52,12 @@ if(P)for(var i=0;i<f.length&&i<P.length;i++){f[i].style.transform="translate("+P
       </div>
     </div>
   </section>
-  <section class="notes2">
+  <section class="notes2 notes2--v">
+    <div class="notes2__txt">
     <h2 class="h2">Good <em>to know.</em></h2>
-    <p>Prices move with <b>season</b>, <b>availability</b>, <b>age</b> and <b>colour</b>. An <b>advance</b> may be needed to book a chick, and <b>transport</b> runs to major cities in ventilated carriers. Every sale follows the rules for that species, with <b>papers</b> where the law asks for them, and <b>after-sales support</b> comes with every bird.</p>
+    <p>Availability moves with <b>season</b>, <b>availability</b>, <b>age</b> and <b>colour</b>. An <b>advance</b> may be needed to book a chick, and <b>transport</b> runs to major cities in ventilated carriers. Every sale follows the rules for that species, with <b>papers</b> where the law asks for them, and <b>after-sales support</b> comes with every bird.</p>
+    </div>
+    <div class="vcard"><video class="vid " data-auto muted loop playsinline preload="none" poster="video/orange.jpg" aria-hidden="true"><source src="video/orange.mp4" type="video/mp4"></video></div>
   </section>
   <section class="faq2">
     <h2 class="h2">You <em>asked.</em></h2>
@@ -64,6 +67,16 @@ if(P)for(var i=0;i<f.length&&i<P.length;i++){f[i].style.transform="translate("+P
       <dt>Do you deliver outside Bengaluru?</dt><dd>To major cities across India, in ventilated carriers, with water and food for the journey.</dd>
       <dt>What comes with the bird?</dt><dd>Breeder records, a starter diet chart, the papers listed species need, and a WhatsApp line to our team for life.</dd>
     </dl>
+  </section>
+
+  <section class="vfull vfull--short" style="--c1:#ff7a3d">
+    <video class="vid vfull__v" data-auto muted loop playsinline preload="none" poster="video/face.jpg" aria-hidden="true"><source src="video/face.mp4" type="video/mp4"></video>
+    <div class="vfull__shade"></div>
+    <div class="vfull__in">
+      <p class="kicker">Before you pay</p>
+      <h2 class="h2">Meet your bird <em>first.</em></h2>
+      <p class="vfull__p">Visit the farm in Bengaluru, or ask for a live video call from the aviary.</p>
+    </div>
   </section>
 
   <section class="reserve2" id="reserve" style="--c1:#f2a33a">
@@ -83,7 +96,7 @@ if(P)for(var i=0;i<f.length&&i<P.length;i++){f[i].style.transform="translate("+P
   <div class="foot__row">
     <p>Kalarava Aviaries · Captive bred exotic birds · Bengaluru</p>
     <p><a href="tel:+919000000000">090000 00000</a> · <a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a></p>
-    <p>Bird photos: Unsplash photographers, used under the Unsplash licence.</p>
+    <p>Bird photos: Unsplash photographers, used under the Unsplash licence. Videos: Pexels.</p>
     <a href="#top" class="foot__top" data-top>Back to top ↑</a>
   </div>
 </footer>
@@ -91,8 +104,8 @@ if(P)for(var i=0;i<f.length&&i<P.length;i++){f[i].style.transform="translate("+P
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/data.js?v=4"></script>
-<script src="js/common.js?v=4"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/common.js?v=5"></script>
 <script src="js/p-how.js?v=4"></script>
 </body>
 </html>

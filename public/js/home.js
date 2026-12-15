@@ -18,9 +18,8 @@
           <p class="chap__tag">${b.tag}</p>
           <h3 class="chap__name">${b.name}</h3>
           <p class="chap__line">${b.line}</p>
-          <p class="chap__from"><span>from</span><b>${b.from}</b></p>
           <p class="chap__keys">${b.keys.map((k) => `<span>${k}</span>`).join("")}</p>
-          <a class="chap__more" href="birds.html#${b.id}" data-page>All ${b.name.toLowerCase()} prices →</a>
+          <a class="chap__more" href="birds.html#${b.id}" data-page>More on the ${b.name.toLowerCase()} →</a>
         </div>
       </div>
       <div class="perch${b.ownBranch ? " perch--own" : ""}${b.front ? " perch--front" : ""}${b.big ? " perch--big" : ""}">
@@ -139,7 +138,8 @@
     /* ---------- gliding bird between bird displays (no flapping, as in the first version) ---------- */
   const guide = $("#guide"), gImg = $("#guideImg"), gChaps = $$("#chapters .chap");
   const flyImgs = ["scarlet-fly", "macaw-fly", "white-fly", "green-fly", "sun-fly"];
-  if (guide && !reduce) gChaps.forEach((c, i) => {
+  // laptop / desktop only: hidden on phones and tablets (CSS hides it there too)
+  if (guide && !reduce) ScrollTrigger.matchMedia({ "(min-width: 1025px) and (hover: hover) and (pointer: fine)": () => gChaps.forEach((c, i) => {
     if (i === gChaps.length - 1) return;
     const fromLeft = c.classList.contains("chap--left");
     const src = `img/fly/${flyImgs[i % flyImgs.length]}.webp`;
@@ -156,7 +156,7 @@
       },
       onLeave: () => gsap.set(guide, { opacity: 0 }), onLeaveBack: () => gsap.set(guide, { opacity: 0 })
     });
-  });
+  }) });
   gsap.to(".hero .giant", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
   addEventListener("resize", () => ScrollTrigger.refresh());

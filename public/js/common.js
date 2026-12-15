@@ -72,6 +72,7 @@
   function out(kind, href) {
     if (reduce) return (location.href = href);
     lenis && lenis.stop();
+    document.documentElement.classList.add("tr-busy");
     layer.className = `tr is-${kind}`;
     const done = () => { sessionStorage.setItem("eb-tr", kind); location.href = href; };
     const tl = gsap.timeline({ onComplete: done });
@@ -98,10 +99,10 @@
   function inAnim() {
     const kind = sessionStorage.getItem("eb-tr"); sessionStorage.removeItem("eb-tr");
     EB.arrived = kind;
-    if (!kind || reduce) { layer.className = "tr"; clearCover(); return; }
+    if (!kind || reduce) { layer.className = "tr"; clearCover(); document.documentElement.classList.remove("tr-busy"); return; }
     layer.className = `tr is-${kind} is-in`;
     clearCover();
-    const tl = gsap.timeline({ paused: true, onComplete: () => { layer.className = "tr"; gsap.set(layer.querySelectorAll("*"), { clearProps: "all" }); } });
+    const tl = gsap.timeline({ paused: true, onComplete: () => { layer.className = "tr"; document.documentElement.classList.remove("tr-busy"); gsap.set(layer.querySelectorAll("*"), { clearProps: "all" }); } });
     if (kind === "feather") {
       let P = null; try { P = JSON.parse(sessionStorage.getItem("eb-fp")); } catch (e) {}
       if (!P || P.length !== N) P = plan();
@@ -121,7 +122,7 @@
     }
   }
   inAnim();
-  addEventListener("pageshow", (e) => { if (e.persisted) { layer.className = "tr"; clearCover(); lenis && lenis.start(); } });
+  addEventListener("pageshow", (e) => { if (e.persisted) { layer.className = "tr"; clearCover(); document.documentElement.classList.remove("tr-busy"); lenis && lenis.start(); } });
 
   EB.bindPage = (a) => a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -130,4 +131,19 @@
     out(TR[key] || "feather", href);
   });
   $$("a[data-page]").forEach(EB.bindPage);
+
+  /* background videos: load and play only while on screen; poster only with reduced motion or Save-Data */
+  const vids = $$("video[data-auto]");
+  const lite = reduce || (navigator.connection && navigator.connection.saveData);
+  if (vids.length && !lite && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (v.preload !== "auto") { v.preload = "auto"; v.load(); }
+        const p = v.play(); p && p.catch(() => {});
+      } else v.pause();
+    }), { rootMargin: "200px 0px" });
+    vids.forEach((v) => { v.muted = true; io.observe(v); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) vids.forEach((v) => v.pause()); });
+  }
 })();

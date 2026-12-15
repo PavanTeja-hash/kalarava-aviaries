@@ -9,8 +9,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=4">
-<script>try{var k=sessionStorage.getItem("eb-tr");if(k)document.documentElement.classList.add("tr-"+k)}catch(e){}</script>
+<link rel="stylesheet" href="css/site.css?v=5">
+<script>try{var k=sessionStorage.getItem("eb-tr");if(k)document.documentElement.classList.add("tr-"+k,"tr-busy")}catch(e){}</script>
 </head>
 <body class="is-loading home">
 <div class="tr" id="tr" aria-hidden="true">
@@ -73,16 +73,19 @@ if(P)for(var i=0;i<f.length&&i<P.length;i++){f[i].style.transform="translate("+P
     <p class="lead">Keep scrolling. Each bird flies in and lands on its branch.</p>
   </header>
   <div id="chapters"></div>
-  <div class="birds__more"><a class="bigline" href="birds.html" data-page><span>See every bird and every price</span><i>→</i></a></div>
+  <div class="birds__more"><a class="bigline" href="birds.html" data-page><span>See every bird up close</span><i>→</i></a></div>
 </section>
 
 <section class="teaser teaser--match" style="--c1:#7ed957">
-  <p class="teaser__n">4</p>
+  <p class="teaser__n">3</p>
   <div><p class="kicker">Find your bird</p><h2 class="h2">questions. <em>One perfect companion.</em></h2>
   <a class="bigline" href="match.html" data-page><span>Take the bird finder</span><i>→</i></a></div>
+  <div class="vcard"><video class="vid " data-auto muted loop playsinline preload="none" poster="video/pair.jpg" aria-hidden="true"><source src="video/pair.mp4" type="video/mp4"></video></div>
 </section>
 
-<section class="teaser teaser--why" style="--c1:#ffc83d">
+<section class="teaser teaser--why vband" style="--c1:#ffc83d">
+  <video class="vid vband__v" data-auto muted loop playsinline preload="none" poster="video/face.jpg" aria-hidden="true"><source src="video/face.mp4" type="video/mp4"></video>
+  <div class="vband__shade"></div>
   <div class="why-strip">
     <p><b>100%</b><span>captive bred</span></p>
     <p><b>0</b><span>wild caught</span></p>
@@ -92,9 +95,22 @@ if(P)for(var i=0;i<f.length&&i<P.length;i++){f[i].style.transform="translate("+P
   <a class="bigline" href="why.html" data-page><span>Why families choose Kalarava</span><i>→</i></a>
 </section>
 
-<section class="teaser teaser--how" style="--c1:#ff7a3d">
+<section class="teaser teaser--how vband" style="--c1:#ff7a3d">
+  <video class="vid vband__v" data-auto muted loop playsinline preload="none" poster="video/close.jpg" aria-hidden="true"><source src="video/close.mp4" type="video/mp4"></video>
+  <div class="vband__shade"></div>
   <ol class="how-strip"><li>Choose</li><li>Reserve</li><li>Bring home</li><li>Settle in</li></ol>
   <a class="bigline" href="how.html" data-page><span>How buying a bird works</span><i>→</i></a>
+</section>
+
+<section class="vfull" style="--c1:#6fb6ff">
+  <video class="vid vfull__v" data-auto muted loop playsinline preload="none" poster="video/fly.jpg" aria-hidden="true"><source src="video/fly.mp4" type="video/mp4"></video>
+  <div class="vfull__shade"></div>
+  <div class="vfull__in">
+    <p class="kicker">Visit the aviary</p>
+    <h2 class="h2">See them <em>before you decide.</em></h2>
+    <p class="vfull__p">Come to the farm in Bengaluru, or ask for a live video call from the aviary.</p>
+    <a class="btn btn--glow" href="how.html#reserve" data-page>Plan a visit</a>
+  </div>
 </section>
 
 </main>
@@ -103,7 +119,7 @@ if(P)for(var i=0;i<f.length&&i<P.length;i++){f[i].style.transform="translate("+P
   <div class="foot__row">
     <p>Kalarava Aviaries · Captive bred exotic birds · Bengaluru</p>
     <p><a href="tel:+919000000000">090000 00000</a> · <a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a></p>
-    <p>Bird photos: Unsplash photographers, used under the Unsplash licence.</p>
+    <p>Bird photos: Unsplash photographers, used under the Unsplash licence. Videos: Pexels.</p>
     <a href="#top" class="foot__top" data-top>Back to top ↑</a>
   </div>
 </footer>
@@ -111,8 +127,8 @@ if(P)for(var i=0;i<f.length&&i<P.length;i++){f[i].style.transform="translate("+P
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/data.js?v=4"></script>
-<script src="js/common.js?v=4"></script>
-<script src="js/home.js?v=4"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/common.js?v=5"></script>
+<script src="js/home.js?v=5"></script>
 </body>
 </html>

@@ -49,6 +49,7 @@
   let started = false;
   function start() {
     if (started) return; started = true; pct.textContent = 100;
+    if (EB.arrived) { loader.remove(); document.body.classList.remove("is-loading"); EB.lenis && EB.lenis.start(); ScrollTrigger.refresh(); return heroIn(0.4); }
     EB.lenis && EB.lenis.stop();
     const finish = () => { loader.remove(); document.body.classList.remove("is-loading"); EB.lenis && EB.lenis.start(); ScrollTrigger.refresh(); };
     if (reduce) { gsap.to(loader, { opacity: 0, duration: 0.3, onComplete: finish }); return heroIn(0); }
@@ -135,6 +136,28 @@
   $$(".teaser").forEach((t) => gsap.from(t.children, { y: 50, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: t, start: "top 80%", once: true } }));
   gsap.from(".why-strip p", { y: 60, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: ".why-strip", start: "top 85%", once: true } });
   gsap.from(".how-strip li", { xPercent: -30, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: ".how-strip", start: "top 85%", once: true } });
+    /* ---------- gliding bird between bird displays (no flapping, as in the first version) ---------- */
+  const guide = $("#guide"), gImg = $("#guideImg"), gChaps = $$("#chapters .chap");
+  const flyImgs = ["scarlet-fly", "macaw-fly", "white-fly", "green-fly", "sun-fly"];
+  if (guide && !reduce) gChaps.forEach((c, i) => {
+    if (i === gChaps.length - 1) return;
+    const fromLeft = c.classList.contains("chap--left");
+    const src = `img/fly/${flyImgs[i % flyImgs.length]}.webp`;
+    ScrollTrigger.create({
+      trigger: c, start: "bottom 85%", end: "bottom 5%", scrub: 0.6,
+      onEnter: () => { gImg.src = src; }, onEnterBack: () => { gImg.src = src; },
+      onUpdate: (self) => {
+        const p = self.progress, w = innerWidth, h = innerHeight;
+        const sx = fromLeft ? w * 0.12 : w * 0.7, ex = fromLeft ? w * 0.62 : w * 0.08;
+        const x = sx + (ex - sx) * p;
+        const y = h * 0.15 + Math.sin(p * Math.PI) * h * 0.35 - p * h * 0.05;
+        const flip = ex > sx ? 1 : -1;
+        gsap.set(guide, { x, y, opacity: p < 0.08 ? p / 0.08 : p > 0.92 ? (1 - p) / 0.08 : 1, scaleX: flip, rotation: (p - 0.5) * 18 * flip });
+      },
+      onLeave: () => gsap.set(guide, { opacity: 0 }), onLeaveBack: () => gsap.set(guide, { opacity: 0 })
+    });
+  });
   gsap.to(".hero .giant", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
   addEventListener("resize", () => ScrollTrigger.refresh());
 })();
